@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jessica Parker — Software Engineer</title>
+<meta name="description" content="Jessica Parker is a full-stack software engineer who builds clear, maintainable software and leaves codebases simpler than she found them.">
+<style>
+:root{--bg:#fafaf7;--ink:#1d2a24;--mut:#5c6b63;--g:#2f7d4f;--g2:#e3f1e8;--line:#e2e5df;--card:#fff;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--g)}.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:rgba(250,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}nav .wrap{display:flex;gap:22px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}nav b{margin-right:auto}nav a{color:var(--mut);text-decoration:none;font-size:14px}nav a:hover{color:var(--ink)}
+.hero{background:linear-gradient(#e9f3ec,var(--bg));padding:84px 0 56px}.eye{color:var(--g);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.08;margin:10px 0 18px;letter-spacing:-.02em}.lede{font-size:20px;color:var(--mut);max-width:680px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;padding:10px 20px;border-radius:99px;font-weight:700;font-size:15px;text-decoration:none;background:var(--g);color:#fff}.btn.o{background:#fff;color:var(--g);border:1.5px solid var(--g)}.btn.li{background:#0a66c2}
+section{padding:56px 0}section.alt{background:#fff;border-block:1px solid var(--line)}h2{font-size:30px;margin:0 0 8px;letter-spacing:-.01em}.sub{color:var(--mut);max-width:700px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}.n{color:var(--g);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.chip{background:var(--g2);color:#1d5a37;border-radius:99px;padding:5px 13px;font-size:14px;font-weight:600}
+.feat{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}.feat .card{padding:26px}.stat{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0}.stat b{display:block;font-size:30px;color:var(--g);line-height:1.1}.stat span{font-size:13px;color:var(--mut)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}.tl div{position:relative;margin-bottom:22px}.tl div:before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--g)}.tl h3{margin:0;font-size:17px}.tl .d{color:var(--g);font-weight:700;font-size:13px}.tl p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.logos{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:22px}.logos img{height:46px;width:auto}.logos img.wide{height:34px}
+footer{padding:36px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.grid,.feat{grid-template-columns:1fr}.hero{padding:56px 0 40px}}
+</style></head><body>
+<nav><div class="wrap"><b>Jessica Parker</b><a href="#about">About</a><a href="#skills">Skills</a><a href="#portfolio">Portfolio</a><a href="#path">Path</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="eye">Full-stack software engineer</div>
+<h1>Hi, I’m Jessica Parker.</h1>
+<p class="lede">I build software that’s clear, reliable and easy to change, and I like leaving a codebase simpler than I found it.</p>
+<div class="btns"><a class="btn li" href="https://www.linkedin.com/in/jessica-r-parker" target="_blank" rel="noopener">Connect on LinkedIn ↗</a><a class="btn o" href="portfolio.html">See my portfolio</a></div>
+</div></header>
+
+<section id="about"><div class="wrap">
+<h2>About me</h2>
+<p class="sub">I’m a software engineer with a Bachelor of Arts and a path into tech through hands-on training: a web development program, a paid apprenticeship and four years of professional full-stack work. I enjoy turning messy, tangled problems into straightforward solutions that the next person can understand.</p>
+<div class="grid">
+<div class="card"><div class="n">I care about</div><h3>Simplicity</h3><p>Deleting dead code, consolidating duplicates and choosing the plain solution over the clever one.</p></div>
+<div class="card"><div class="n">I care about</div><h3>Quality</h3><p>Tests, careful error handling and checking my work on web, iOS and Android before it ships.</p></div>
+<div class="card"><div class="n">I care about</div><h3>People</h3><p>Software should make someone’s day easier. I work closely with the people who use what I build.</p></div>
+</div></div></section>
+
+<section id="skills" class="alt"><div class="wrap">
+<h2>Tools and technologies I’ve used</h2>
+<p class="sub">A snapshot of what I’ve worked with so far, from the database to the screen, plus the testing and tooling around it. I enjoy learning new tools as the work calls for them.</p>
+<div class="card" style="margin-bottom:14px"><div class="n">Web &amp; backend</div><div class="chips"><span class="chip">Ruby on Rails</span><span class="chip">Ruby</span><span class="chip">REST APIs</span><span class="chip">SQL</span><span class="chip">HTML &amp; CSS</span></div></div>
+<div class="card" style="margin-bottom:14px"><div class="n">Front end &amp; mobile</div><div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Angular</span><span class="chip">Ionic</span><span class="chip">React</span></div></div>
+<div class="card"><div class="n">Quality &amp; infrastructure</div><div class="chips"><span class="chip">RSpec</span><span class="chip">Selenium automation</span><span class="chip">Manual QA: web, iOS, Android</span><span class="chip">Terraform</span><span class="chip">Git &amp; code review</span></div></div>
+</div></section>
+
+<section id="portfolio"><div class="wrap">
+<h2>Portfolio</h2>
+<p class="sub">Four years of full-stack engineering on a platform used every day by real teams.</p>
+<div class="feat">
+<div class="card"><div class="n">Featured</div><h3 style="font-size:22px">Four years, 467 pull requests, a smaller codebase</h3>
+<p style="margin-bottom:6px">At 412 Food Rescue, I shipped features across a web app and a mobile app, and kept removing what they replaced.</p>
+<div class="stat"><div><b>1.8 : 1</b><span>lines added to removed</span></div><div><b>33,468</b><span>lines removed</span></div><div><b>91%</b><span>of PRs deleted code</span></div></div>
+<a class="btn" href="portfolio.html">View my portfolio →</a></div>
+<div><p class="sub" style="margin:0">Includes the cleanup stories, before-and-after examples, a look at the dispatcher web console, QA across platforms, and recognition from the organization’s leadership.</p></div>
+</div></div></section>
+
+<section id="path" class="alt"><div class="wrap">
+<h2>My path</h2>
+<p class="sub">I came to software through a degree in the liberal arts and two Pittsburgh workforce programs built for career changers.</p>
+<div class="tl">
+<div><span class="d">2016</span><h3>Bachelor of Arts, Carlow University</h3></div>
+<div><span class="d">2022</span><h3>Academy Pittsburgh: Web Developer Program</h3><p>A 12-week full-stack web development program. Diploma awarded June 2022.</p></div>
+<div><span class="d">2022 – 2023</span><h3>Apprenti PGH apprenticeship</h3><p>A paid apprenticeship placement, completed with a Pennsylvania Certificate of Completion of Apprenticeship as a journeyperson Software Analyst (June 2023).</p></div>
+<div><span class="d">2022 – 2026</span><h3>Junior Full Stack Software Developer, then Software Engineer</h3><p>Promoted to Software Engineer. Built and maintained web, mobile and test-automation code.</p></div>
+</div>
+<div class="logos"><a href="https://www.academypgh.com/" target="_blank" rel="noopener"><img src="assets/logo-academy-pittsburgh.png" alt="Academy Pittsburgh logo"></a><a href="https://www.pghtech.org/ApprentiPGH_Apprenti-PGH" target="_blank" rel="noopener"><img class="wide" src="assets/logo-apprenti-pgh.png" alt="Apprenti PGH logo"></a></div>
+<p style="margin-top:18px"><a href="assets/apprenticeship-certificate.jpg" target="_blank" rel="noopener">View my apprenticeship certificate ↗</a></p>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Let’s talk</h2>
+<p class="sub">I’m open to new software engineering opportunities. The best way to reach me is LinkedIn.</p>
+<div class="btns" style="margin-top:0"><a class="btn li" href="https://www.linkedin.com/in/jessica-r-parker" target="_blank" rel="noopener">Message me on LinkedIn ↗</a></div>
+</div></section>
+
+<footer><div class="wrap">© Jessica Parker. Program names and logos belong to their owners and are shown only to identify programs I completed; their use does not imply endorsement.</div></footer>
+</body></html>

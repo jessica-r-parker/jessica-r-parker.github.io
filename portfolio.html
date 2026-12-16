@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio — Jessica Parker</title>
+<meta name="description" content="Software engineer focused on simplifying systems: shipping features while deleting dead code, keeping changes small, and building maintainable software.">
+<style>
+:root{--bg:#fafaf7;--ink:#1d2a24;--mut:#5c6b63;--g:#2f7d4f;--g2:#e3f1e8;--line:#e2e5df;--card:#fff;--amb:#d9822b;--amb2:#fbeedd;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--g)}.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:auto}nav a{text-decoration:none;color:var(--mut);font-size:14px}nav a:hover{color:var(--g)}
+.hero{padding:80px 0 52px;background:linear-gradient(180deg,#eaf4ec,var(--bg))}
+.eyebrow{color:var(--g);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(34px,5.6vw,56px);line-height:1.08;margin:10px 0 18px;letter-spacing:-.02em}
+.lede{font-size:20px;color:var(--mut);max-width:740px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.stat b{display:block;font-size:34px;line-height:1.1;color:var(--g)}.stat.am b{color:var(--amb)}.stat span{color:var(--mut);font-size:14px}
+section{padding:60px 0}section.alt{background:#fff;border-block:1px solid var(--line)}
+h2{font-size:31px;margin:0 0 8px;letter-spacing:-.01em}.sub{color:var(--mut);max-width:780px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}.card h4{margin:0 0 6px;font-size:18px}.card p{margin:6px 0;color:var(--mut);font-size:15px}
+.n{color:var(--g);font-weight:700;font-size:13px}.n.am{color:var(--amb)}
+.fig{font-variant-numeric:tabular-nums;font-weight:700;color:var(--amb)}
+/* chart */
+.chart{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.row{display:grid;grid-template-columns:70px 1fr 90px;gap:14px;align-items:center;margin:14px 0}
+.row .y{font-weight:700}.row .y small{display:block;color:var(--mut);font-weight:400;font-size:12px}.bars{display:grid;gap:5px}.bar{height:18px;border-radius:4px;position:relative;min-width:3px}
+.bar.a{background:var(--g)}.bar.d{background:var(--amb)}.bar span{position:absolute;left:calc(100% + 8px);top:-1px;font-size:12px;color:var(--mut);white-space:nowrap;line-height:20px}
+.ratio{text-align:right;font-weight:700}.ratio small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--mut);margin-bottom:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0 6px;font-size:13px;font-weight:600;color:#fff}
+.split div{display:grid;place-items:center}
+.method{font-size:13px;color:var(--mut);margin-top:16px}
+/* case */
+.case{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-bottom:28px}
+.case h3{font-size:24px;margin:0 0 4px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.tag{background:var(--g2);color:#1d5a37;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:600}.tag.am{background:var(--amb2);color:#8a4d12}
+.case ul{padding-left:20px;margin:8px 0}.case li{margin:5px 0}
+.cols{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:start}@media(max-width:820px){.cols{grid-template-columns:1fr}.row{grid-template-columns:62px 1fr 70px}}
+/* wireframes */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair.one{grid-template-columns:1fr}@media(max-width:560px){.pair{grid-template-columns:1fr}}
+.wf{position:relative;border:1px solid #d8dcd5;background:#fbfbf9;border-radius:10px;padding:34px 12px 12px;font-size:12px;color:#44514a;min-height:120px;overflow:hidden}
+.wf .tg{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:2px 8px}.tg.b{background:#b4472f}.tg.a{background:var(--g)}
+.ctl{display:inline-block;border:1px solid #c9cec6;border-radius:6px;background:#fff;padding:5px 9px;margin:0 4px 6px 0;font-size:11px}
+.ctl.tall{padding:11px 9px}.ctl.low{margin-top:8px}.ctl.btn{background:var(--g);color:#fff;border-color:var(--g)}
+.cnt{color:var(--g);font-weight:600;font-size:11px;margin-left:6px}
+table.wt{width:100%;border-collapse:collapse;font-size:11px;background:#fff}.wt td,.wt th{border:1px solid #e3e6e0;padding:5px 7px;text-align:left;vertical-align:top}.wt th{background:#f2f5f0}
+.old{color:#b4472f;text-decoration:line-through}.new{color:#1a7f37;font-weight:600}
+.phone{width:210px;margin:0 auto;border:2px solid #cfd4cb;border-radius:22px;background:#fff;padding:16px 12px 12px;position:relative;min-height:230px}
+.dlg{background:#fff;border:1px solid #d6d9d3;border-radius:10px;padding:10px;margin:18px 4px 0;box-shadow:0 3px 10px rgba(0,0,0,.08);font-size:11px}
+.dlg b{display:block;margin-bottom:4px;font-size:12px}.dlg .b1{display:inline-block;margin:8px 6px 0 0;padding:4px 10px;border-radius:6px;border:1px solid #c9cec6;font-size:11px}.dlg .b1.p{background:var(--g);color:#fff;border-color:var(--g)}
+.dlg code{display:block;background:#f4e8e5;color:#8a2f1f;padding:4px 6px;border-radius:5px;font-size:10px;word-break:break-all}
+.steps{display:flex;gap:6px;margin:4px 0 8px}.steps i{width:20px;height:20px;border-radius:50%;background:#dfe3dc;display:grid;place-items:center;font-style:normal;font-size:10px}.steps i.on{background:var(--g);color:#fff}
+.vsteps{float:left;display:grid;gap:8px;margin-right:12px}.vsteps i{width:20px;height:20px;border-radius:50%;background:#dfe3dc;display:grid;place-items:center;font-style:normal;font-size:10px}
+.prog{height:6px;background:#e3e6e0;border-radius:4px;margin:2px 0 8px;overflow:hidden}.prog u{display:block;height:100%;width:33%;background:var(--g)}
+.ph{background:#eceee9;border-radius:4px;height:26px;margin:0 0 8px}
+.flow{display:grid;gap:6px;font-size:11px}.node{border:1px solid #c9cec6;border-radius:6px;background:#fff;padding:5px 8px}.node.dead{border-style:dashed;color:#999;text-decoration:line-through;background:#f5f5f2}.node.hot{border-color:var(--g);background:var(--g2);font-weight:600}.arrow{text-align:center;color:#999;line-height:1}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.pill{display:inline-block;background:var(--g2);color:#1d5a37;border-radius:99px;padding:3px 12px;font-size:13px;margin:0 6px 8px 0}
+.top{display:grid;gap:10px;margin-top:6px}.top div{display:grid;grid-template-columns:1fr auto;gap:14px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.top .num{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}.add{color:#1a7f37}.del{color:#b4472f}
+footer{padding:36px 0 70px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.rt{font-size:13px;font-weight:500;color:var(--mut);background:var(--g2);border-radius:99px;padding:2px 10px;margin-left:10px;vertical-align:middle;white-space:nowrap}
+.guide{display:grid;grid-template-columns:auto repeat(3,1fr);gap:10px;align-items:stretch;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.guide b{align-self:center;padding-right:6px}.guide a{display:block;text-decoration:none;color:var(--ink);background:var(--g2);border-radius:10px;padding:8px 12px;font-size:14px}.guide a:hover{background:#d3e9dc}.guide a span{display:block;font-weight:700;color:var(--g);font-size:13px}
+@media(max-width:800px){.guide{grid-template-columns:1fr}}
+details{margin-top:18px}details>summary{cursor:pointer;list-style:none;display:inline-block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-weight:600;color:var(--g)}details>summary::-webkit-details-marker{display:none}details>summary:hover{background:var(--g2)}details>summary i{color:var(--mut);font-weight:400}details[open]>summary{margin-bottom:18px}details[open]>summary:before{content:"− "}details:not([open])>summary:before{content:"+ "}.facade{display:block;text-decoration:none;cursor:pointer}.facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}.facade .play{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;background:#e62117;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.4)}.facade .play:after{content:"";position:absolute;left:30px;top:15px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}.facade .cap{position:absolute;left:14px;bottom:12px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px}.facade:hover .play{background:#ff0000}.photo{margin:22px 0 0;max-width:640px}.photo img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.photo figcaption{font-size:13px;color:var(--mut);margin-top:6px}.logos{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin:20px 0 4px;padding-top:16px;border-top:1px solid var(--line)}.logos span{color:var(--mut);font-size:13px;font-weight:600}.logos img{height:46px;width:auto;display:block}.logos img.wide{height:34px}.yoy{color:#1a7f37;font-weight:700}.stat .yoy{display:inline}.sec-note{font-size:13px;color:var(--mut);margin-top:14px}.lnk{display:inline-flex;align-items:center;gap:8px;background:#0a66c2;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:99px;margin-top:18px}.lnk:hover{background:#0958a5}</style></head><body>
+<nav><div class="wrap"><b><a href="index.html" style="color:inherit;text-decoration:none">← Jessica Parker</a></b><a href="#experience">Experience</a><a href="#recognition">Recognition</a><a href="#ratio">Code health</a><a href="#simplify">Cleanup</a><a href="#before-after">Before &amp; after</a><a href="#webapp">Web app</a><a href="#demo">Mobile app</a><a href="#qa">QA</a><a href="#path">My path</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Software Engineer · 2022 – 2026</div>
+<h1>Full-stack engineer who builds software people rely on, and keeps it simple to maintain.</h1>
+<p class="lede">Four years as a full-stack engineer at 412 Food Rescue, building a Rails web app and an Ionic/Angular mobile app that dispatchers and volunteers used every day. I shipped features, tested them across web, iOS and Android, and cleaned up what they replaced. Across 467 merged pull requests, I added 59,735 lines and <b>removed 33,468</b>.</p><a class="lnk" href="https://www.linkedin.com/in/jessica-r-parker" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+<div class="stats">
+<div class="stat"><b>1.8 : 1</b><span>lines of code added to removed (application code)</span></div>
+<div class="stat am"><b>33,468</b><span>lines of code removed</span></div>
+<div class="stat am"><b>36%</b><span>of my code changes were deletions</span></div>
+<div class="stat"><b>91%</b><span>of PRs removed or replaced existing code</span></div>
+<div class="stat"><b>47</b><span>median lines changed per PR (64% under 100)</span></div>
+<div class="stat"><b>79</b><span>PRs that were net deletions</span></div>
+</div><div class="guide"><b>Where to start:</b>
+<a href="#experience"><span>Quick read</span>Experience + code health</a>
+<a href="#simplify"><span>Full tour</span>+ cleanup examples, before/after, QA</a>
+<a href="#demo"><span>Everything</span>+ app video and expanded examples</a></div></div></header>
+
+<section id="experience" class="alt"><div class="wrap">
+<h2>Experience</h2>
+<div class="case"><h3>412 Food Rescue · Pittsburgh, PA</h3>
+<div class="tags"><span class="tag">2022 – 2026</span><span class="tag">Promoted: Junior Full Stack Software Developer → Software Engineer</span></div>
+<p style="max-width:830px">My software career began here. I joined through the Apprenti PGH paid apprenticeship in 2022, worked as a <b>Junior Full Stack Software Developer</b>, and was promoted to <b>Software Engineer</b>. Throughout, I worked across the Rails web dashboard dispatchers use all day and the mobile app volunteers use in the field, plus the build system, automated test suite and infrastructure code behind them.</p>
+<ul><li>Merged 467 pull requests, adding 59,735 lines of application code and <b>removing 33,468</b></li><li>Retired dead feature flags and unused infrastructure, and consolidated duplicated screens into shared components</li><li>Shipped features end to end: notes, guided workflows, donation flows, calendar subscriptions and support for a new country</li><li>Worked in QA across web, iOS and Android, including Selenium test automation and device-level testing</li></ul><div class="logos"><span>Trained through</span><a href="https://www.academypgh.com/" target="_blank" rel="noopener"><img src="assets/logo-academy-pittsburgh.png" alt="Academy Pittsburgh logo"></a><a href="https://www.pghtech.org/ApprentiPGH_Apprenti-PGH" target="_blank" rel="noopener"><img class="wide" src="assets/logo-apprenti-pgh.png" alt="Apprenti PGH logo"></a></div><figure class="photo"><img src="assets/collaboration.jpg" alt="Two colleagues working through a problem together at a laptop during a team working session" loading="lazy"><figcaption>Working through a problem together with a teammate at the 2024 Food Rescue Conference. Photo: Tyler Newpol Films.</figcaption></figure></div>
+
+<h3 style="margin:34px 0 6px">How my scope grew</h3>
+<p class="sub" style="margin-bottom:16px">From well-scoped fixes to owning large, multi-part changes across more of the system. These measures come from my own merged pull requests.</p>
+<div class="chart"><table class="wt" style="font-size:14px"><tr><th></th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
+<tr><td><b>Median lines changed per PR</b></td><td>9</td><td>17</td><td>44</td><td>27</td><td><b>157</b></td></tr>
+<tr><td><b>Median files touched per PR</b></td><td>1</td><td>2</td><td>3</td><td>2</td><td><b>6</b></td></tr>
+<tr><td><b>PRs of 500+ changed lines</b></td><td>0</td><td>1</td><td>2</td><td>10</td><td><b>32</b></td></tr>
+<tr><td><b>Systems touched</b></td><td>Web, mobile</td><td>+ test automation</td><td>+ build system</td><td>Web, mobile</td><td>Web, mobile, data remediation</td></tr></table>
+<div class="method">Early work was careful, narrowly scoped fixes in a handful of files. Later work was larger features and redesigns that I planned, split into steps and carried through review and release. Overall, 64% of my PRs stayed under 100 changed lines. 2026 is a partial year.</div></div>
+</div></section>
+<section id="recognition"><div class="wrap">
+<h2>Recognition</h2>
+<p class="sub">Recognized by my former manager in a public interview about the organization.</p>
+<div class="cols" style="grid-template-columns:1.4fr 1fr">
+<div><a class="video facade" data-id="w8y5YYvrfTM" data-start="1050" href="https://www.youtube.com/watch?v=w8y5YYvrfTM&t=1050s" target="_blank" rel="noopener" aria-label="Play video: Fireside Chats - How 412 Food Rescue is Fighting Food Waste and Feeding (opens YouTube)"><img src="https://i.ytimg.com/vi/w8y5YYvrfTM/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">▶ Watch the shoutout (starts at 17:30)</span></a>
+<div class="note"><a href="https://www.youtube.com/watch?v=w8y5YYvrfTM&t=1050s" target="_blank" rel="noopener">Watch on YouTube at 17:30 ↗</a> · <a href="https://www.youtube.com/watch?v=w8y5YYvrfTM" target="_blank" rel="noopener">Full interview ↗</a> · Video © Pittsburgh Technology Council</div></div>
+<div><h4 style="margin:0 0 6px">Fireside Chats: 412 Food Rescue</h4><p style="color:var(--mut);margin:0">A Pittsburgh Technology Council interview (June 2025) with 412 Food Rescue’s leadership about the organization’s first decade, its volunteer app and platform, and its participation in the Apprenti program, the same apprenticeship that brought me to the team.</p><div class="logos" style="border:0;margin-top:14px;padding:0"><a href="https://www.pghtech.org/ApprentiPGH_Apprenti-PGH" target="_blank" rel="noopener"><img class="wide" src="assets/logo-apprenti-pgh.png" alt="Apprenti PGH logo"></a></div></div>
+</div></div></section>
+<section id="year" class="alt"><div class="wrap">
+<h2>2026 at a glance</h2>
+<p class="sub">My busiest and largest-scope year, in my own numbers.</p>
+<div class="stats" style="margin-top:0">
+<div class="stat"><b>142</b><span>pull requests I merged, my highest in a year</span></div>
+<div class="stat"><b>32</b><span>large, multi-part changes (500+ lines) that I took on</span></div>
+<div class="stat"><b>1.8 : 1</b><span>lines added to removed, even while shipping more</span></div>
+</div>
+<h3 style="margin:30px 0 10px">What I focused on</h3>
+<div class="grid">
+<div class="card"><div class="n">Delivery</div><h4>Took on larger, more complex work</h4><p>I moved from small fixes to owning big, multi-part changes end to end, from design through release.</p></div>
+<div class="card"><div class="n">Code health</div><h4>Cleaned up as I built</h4><p>I removed what each new feature replaced, so about a third of my changes were deletions and cleanups.</p></div>
+<div class="card"><div class="n">Quality</div><h4>Safeguards and testing across platforms</h4><p>I added validation and error recovery, and tested on web, iOS and Android so dispatchers and volunteers hit fewer surprises.</p></div>
+</div>
+</div></section>
+<section id="ratio"><div class="wrap">
+<h2>Addition-to-removal ratio</h2>
+<p class="sub">A healthy codebase can’t only grow. These numbers come from my own merged pull requests, counting application code only: data files, lockfiles, images, generated files and release-merge commits are excluded, and tests are shown separately.</p>
+<div class="chart">
+<div class="legend"><span><i style="background:var(--g)"></i>Lines added</span><span><i style="background:var(--amb)"></i>Lines removed</span></div>
+<div class="row"><div class="y">2022<small>33 PRs</small></div><div class="bars"><div class="bar a" style="width:1.1%"><span>+518</span></div><div class="bar d" style="width:0.5%"><span>−239</span></div></div><div class="ratio">2.2 : 1<small>added : removed</small></div></div><div class="row"><div class="y">2023<small>79 PRs</small></div><div class="bars"><div class="bar a" style="width:7.8%"><span>+3,620</span></div><div class="bar d" style="width:5.5%"><span>−2,573</span></div></div><div class="ratio">1.4 : 1<small>added : removed</small></div></div><div class="row"><div class="y">2024<small>104 PRs</small></div><div class="bars"><div class="bar a" style="width:13.3%"><span>+6,201</span></div><div class="bar d" style="width:7.2%"><span>−3,340</span></div></div><div class="ratio">1.9 : 1<small>added : removed</small></div></div><div class="row"><div class="y">2025<small>109 PRs</small></div><div class="bars"><div class="bar a" style="width:26.1%"><span>+12,151</span></div><div class="bar d" style="width:14.5%"><span>−6,754</span></div></div><div class="ratio">1.8 : 1<small>added : removed</small></div></div><div class="row"><div class="y">2026 YTD<small>142 PRs</small></div><div class="bars"><div class="bar a" style="width:80.0%"><span>+37,245</span></div><div class="bar d" style="width:44.2%"><span>−20,562</span></div></div><div class="ratio">1.8 : 1<small>added : removed</small></div></div>
+<div style="margin-top:22px"><b>All years combined</b></div>
+<div class="split"><div style="width:64%;background:var(--g)">64% added</div><div style="width:36%;background:var(--amb)">36% removed</div></div>
+<div class="method">2023 was my heaviest cleanup year (1.4 : 1). Every year since has held near 1.8 : 1, even as 2025–2026 added large redesigns that introduced new shared components. Methodology: application source (Ruby, TypeScript, HTML/ERB, SCSS, config) from 467 merged PRs; test code, data and assets excluded from these counts.</div>
+</div>
+<div class="grid" style="margin-top:22px">
+<div class="card"><div class="n">Tests</div><h4>17,042 lines of tests added, only 1,141 removed</h4><p>New behavior shipped with specs, and I restored skipped and broken specs rather than deleting them.</p></div>
+<div class="card"><div class="n am">Files</div><h4>48 files deleted outright</h4><p>Whole modules, screens and helpers retired once nothing depended on them.</p></div>
+<div class="card"><div class="n">Reviewable</div><h4>64% of PRs under 100 changed lines</h4><p>Small, focused PRs are easier to review, safer to ship and easier to revert. 83% were under 300 lines.</p></div>
+</div>
+</div></section>
+
+<section id="simplify" class="alt"><div class="wrap">
+<h2>Where the deletions came from</h2>
+<p class="sub">Representative cleanup work, described without product or customer details. Line counts are application code only.</p>
+<div class="case"><h3>Retiring dead feature flags and unused infrastructure</h3>
+<div class="tags"><span class="tag am">Net −1,278 lines in one PR</span><span class="tag">Rails</span><span class="tag">Angular</span></div>
+<div class="cols"><div>
+<p>Feature flags are meant to be temporary. I made a habit of removing them once a rollout was finished, collapsing every flagged branch down to the single path that was actually live.</p>
+<ul><li>One PR retired an unused scoring subsystem and its flags: <span class="fig">+340 / −1,618</span> across 7 deleted files</li><li>Six flag and legacy-feature cleanup PRs removed over <b>3,500 lines</b> in total</li><li>Removed references to discontinued integrations and a deprecated sign-in method from the mobile app</li><li>Result: fewer code paths to read, test and reason about</li></ul></div>
+<div><div class="pair">
+<div class="wf"><span class="tg b">BEFORE</span><div class="flow"><div class="node">request</div><div class="arrow">↓</div><div class="node">if flag A → old path</div><div class="node">else if flag B → newer path</div><div class="node">else if flag C → experiment</div></div></div>
+<div class="wf"><span class="tg a">AFTER</span><div class="flow"><div class="node">request</div><div class="arrow">↓</div><div class="node hot">the one path</div><div class="node dead">flag A · old path</div><div class="node dead">flag B / C</div></div></div></div>
+<div class="note">Illustration, not actual code.</div></div></div></div>
+
+<details><summary>More cleanup examples</summary><div class="case"><h3>Loading data once instead of repeatedly</h3>
+<div class="tags"><span class="tag am">+931 / −1,513</span><span class="tag">Mobile</span><span class="tag">Performance</span></div>
+<p style="max-width:800px">A mobile screen fetched the same list several times and carried duplicated state handling. I consolidated it so the data loads once and the screen reads from a single source, removing roughly 580 net lines and making the behavior easier to follow and test.</p></div>
+
+<div class="case"><h3>One shared behavior instead of three copies</h3>
+<div class="tags"><span class="tag">Shared components</span><span class="tag">Rails</span></div>
+<div class="cols"><div>
+<p>Detail pages for three closely related record types each had their own layout and edit logic. I replaced them with one layout and a shared set of components, and standardized the assign / unassign / reassign actions so every type behaves the same way.</p>
+<ul><li>Single header, status and actions menu reused everywhere</li><li>One-edit-at-a-time rule and unsaved-change warnings implemented once</li><li>Type-to-search pickers shared between screens</li></ul></div>
+<div class="top">
+<div><span>Consolidated three detail pages into one layout</span><span class="num"><span class="add">+4.8k</span> / <span class="del">−1.3k</span></span></div>
+<div><span>Standardized assignment actions across record types</span><span class="num"><span class="add">+1.1k</span> / <span class="del">−121</span></span></div>
+<div><span>Merged two settings tabs into one</span><span class="num"><span class="add">+256</span> / <span class="del">−122</span></span></div>
+<div><span>Removed an unneeded dropdown and simplified an input</span><span class="num"><span class="add">+63</span> / <span class="del">−98</span></span></div></div></div></div>
+
+<div class="case"><h3>Centralizing instead of branching</h3>
+<div class="tags"><span class="tag">Maintainability</span><span class="tag">Internationalization</span></div>
+<p style="max-width:820px">When the product launched in a new country, hard-coded US assumptions (phone masks, province lists, distance and weight units) lived in many files. Rather than adding “if country” branches everywhere, I moved them into one region-config layer that forms, validators and displays read from. Adding the next region is now a config change, not a hunt through the codebase.</p></div>
+
+<div class="grid">
+<div class="card"><div class="n">Database</div><h4>Removed dead N+1 queries</h4><p>Found and deleted unused query paths and fixed N+1 queries on a heavily used page.</p></div>
+<div class="card"><div class="n">Background jobs</div><h4>Faster scheduled job</h4><p>Rewrote a slow notification job, trimming ~50 net lines and its runtime.</p></div>
+<div class="card"><div class="n">Error handling</div><h4>One central error handler</h4><p>Routed network and gateway failures through the app’s single error handler instead of letting raw framework text reach users.</p></div>
+</div>
+</details></div></section>
+
+<section id="before-after"><div class="wrap">
+<h2>Before &amp; after</h2>
+<p class="sub">Generic recreations of the kinds of improvements I made. They use placeholder content and show no real product screens, data or branding.</p>
+
+<div class="case"><h3>Filters people can scan</h3><div class="tags"><span class="tag">UX</span><span class="tag">Responsive</span></div>
+<div class="pair one">
+<div class="wf"><span class="tg b">BEFORE</span><span class="ctl">Search…</span><span class="ctl tall">All types</span><span class="ctl low">Date range</span><span class="ctl">Status</span><span class="ctl tall">Sort: Recent</span><span class="ctl low">Go</span></div>
+<div class="wf"><span class="tg a">AFTER</span><span class="ctl">🔍 Search…</span><span class="ctl">All types</span><span class="ctl">Date range</span><span class="ctl">Status</span><span class="ctl">Sort: Recent</span><span class="ctl btn">Apply</span><span class="ctl" style="border:0;color:#1f6fb2;background:none">Clear filters</span><span class="cnt">5 results found</span></div></div>
+<div class="note">Aligned controls, a clear-filters action and a live result count.</div></div>
+
+<div class="case"><h3>History that says what changed</h3><div class="tags"><span class="tag">Auditability</span></div>
+<div class="pair">
+<div class="wf"><span class="tg b">BEFORE</span><table class="wt"><tr><th>Time</th><th>User</th><th>Event</th></tr><tr><td>10:19</td><td>User A</td><td>Record edited</td></tr><tr><td>10:35</td><td>System</td><td>Notifications sent</td></tr><tr><td>11:00</td><td>User B</td><td>Record edited</td></tr></table></div>
+<div class="wf"><span class="tg a">AFTER</span><table class="wt"><tr><th>Time</th><th>User</th><th>Event</th></tr><tr><td>10:19</td><td>User A</td><td>Start time: <span class="old">12:14 PM</span> → <span class="new">11:14 AM</span></td></tr><tr><td>10:35</td><td>System</td><td>Notifications sent</td></tr><tr><td>11:00</td><td>User B</td><td>Contact: <span class="old">(empty)</span> → <span class="new">Alex</span></td></tr></table></div></div></div>
+
+<div class="case"><h3>Errors that tell people what to do next</h3><div class="tags"><span class="tag">Mobile</span><span class="tag">Reliability</span></div>
+<div class="pair">
+<div class="wf"><span class="tg b">BEFORE</span><div class="phone"><div class="dlg"><code>Http failure response for … 504 Gateway Timeout</code><span class="b1 p">OK</span></div></div></div>
+<div class="wf"><span class="tg a">AFTER</span><div class="phone"><div class="dlg"><b>Can’t reach the server</b>Check your connection. We’ll check whether your last step went through.<br><span class="b1 p">Try again</span><span class="b1">Cancel</span></div></div></div></div>
+<div class="note">Also: recovered from lost responses by verifying server state before showing a failure.</div></div>
+
+<details><summary>Two more before/after examples</summary><div class="case"><h3>Guided flow instead of a wall of fields</h3><div class="tags"><span class="tag">Workflow</span><span class="tag">Forms</span></div>
+<div class="pair">
+<div class="wf"><span class="tg b">BEFORE</span><div class="vsteps"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>
+<div class="wf"><span class="tg a">AFTER</span><div><b>Step 2 of 6 · Details</b></div><div class="prog"><u></u></div><div class="ph" style="height:36px"></div><div class="note" style="margin:0 0 8px">Empty required fields are outlined and explained.</div><span class="ctl btn">Continue</span></div></div></div>
+
+<div class="case"><h3>Guarding against bad states</h3><div class="tags"><span class="tag">Safeguards</span></div>
+<div class="pair">
+<div class="wf"><span class="tg b">BEFORE</span><div class="note" style="margin:4px 0">A volunteer could skip the final remaining stop, leaving the job in an inconsistent state.</div></div>
+<div class="wf"><span class="tg a">AFTER</span><div class="dlg" style="margin-top:4px"><b>This stop can’t be skipped</b>It’s the only one remaining. Please contact dispatch for instructions.<br><span class="b1 p">Copy number</span><span class="b1">OK</span></div></div></div></div>
+</details></div></section>
+
+<section id="webapp" class="alt"><div class="wrap">
+<h2>The web app: the dispatcher console</h2>
+<p class="sub">The platform dispatchers use every day to run food rescue: scheduling pickups, matching donors with recipient organizations, assigning volunteers, tracking each route as it happens, and keeping a complete history of every change. I worked on it continuously for four years.</p>
+<div class="cols" style="grid-template-columns:1.4fr 1fr">
+<figure class="photo" style="margin:0;max-width:none"><img src="assets/dispatcher-demo.gif" alt="Animated demo of a dispatcher console: searching rescues, creating a rescue in four guided steps, publishing it, assigning a volunteer and viewing the activity log" loading="lazy" style="border-radius:12px"><figcaption>Illustrative recreation with placeholder data: search, guided rescue creation, publish, assign, track.</figcaption></figure>
+<div><h4 style="margin:0 0 6px">Parts I built or improved</h4>
+<ul style="margin:0;padding-left:20px"><li>Rescue search and filters, with result counts and clear-filters</li><li>Guided, step-by-step rescue creation with route preview</li><li>A single redesigned route page for one-time and recurring rescues</li><li>Assigning and reassigning volunteers consistently everywhere</li><li>Internal notes for dispatchers and notes that reach volunteers</li><li>Bulk edit and publish, with or without notifying volunteers</li><li>An activity log that records exactly what changed</li><li>Reporting filters and the donation-intake form</li></ul></div>
+</div></div></section>
+<section id="demo"><div class="wrap">
+<h2>See it in action: the mobile app</h2>
+<p class="sub">A walkthrough of the volunteer mobile app, published by 412 Food Rescue on its public YouTube channel. I contributed to this app from 2022 to 2026.</p>
+<div class="cols" style="grid-template-columns:1.4fr 1fr">
+<div><a class="video facade" data-id="GiULil4xQyg" href="https://www.youtube.com/watch?v=GiULil4xQyg" target="_blank" rel="noopener" aria-label="Play video: How to use the 412 Food Rescue app (opens YouTube)"><img src="https://i.ytimg.com/vi/GiULil4xQyg/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">▶ Watch the app walkthrough</span></a>
+<div class="note"><a href="https://www.youtube.com/watch?v=GiULil4xQyg" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+<div class="note">Video © 412 Food Rescue. <a href="https://www.youtube.com/channel/UCGpMxdned3XmBAcBGWB-kvw" target="_blank" rel="noopener">More on the organization’s channel ↗</a></div></div>
+<div><h4 style="margin:0 0 6px">Parts of the app I built or improved</h4>
+<ul style="margin:0;padding-left:20px"><li>Add-to-calendar subscriptions for Apple, Google and Microsoft calendars</li><li>Native sharing of a rescue through Messages, Email and social apps</li><li>In-app donation flow, from amount to payment to receipt</li><li>“Region not found” flow and new-account confirmation at login</li><li>Safeguards, such as blocking a volunteer from skipping the last stop</li><li>Recovery from lost network responses, with clear retry messages</li><li>Support for a new country: phone formats, provinces, units</li><li>Android keyboard, status-bar and short-screen fixes</li></ul></div>
+</div></div></section>
+<section id="maintain" class="alt"><div class="wrap">
+<h2>How I keep code maintainable</h2>
+<div class="grid">
+<div class="card"><h4>Leave it simpler than I found it</h4><p>I treat cleanup as part of the feature, deleting the old path in the same change that replaces it, so nothing lingers.</p></div>
+<div class="card"><h4>Small, reviewable changes</h4><p>Median PR of 47 changed lines. Large efforts are broken into steps that each ship and can each be reverted.</p></div>
+<div class="card"><h4>Shared building blocks</h4><p>Reusable components and single sources of truth (one error handler, one region config, one detail layout) instead of copies.</p></div>
+<div class="card"><h4>Tests with the change</h4><p>Added 17,042 lines of tests, restored skipped specs, and wrote test plans into PR descriptions.</p></div>
+<div class="card"><h4>Explain the “why”</h4><p>Descriptions state what changed, what was removed, migration impact and how to verify, so the next engineer doesn’t need me.</p></div>
+<div class="card"><h4>Safe data changes</h4><p>Data fixes were driven by reviewed lists and verified before and after, rather than blanket queries.</p></div>
+</div>
+<details><summary>Breadth of work</summary><h3 style="margin-top:36px">Breadth of work</h3>
+<p class="sub" style="margin-bottom:12px">467 merged PRs across the web dashboard (354), the mobile app (93), a build system, a test suite and infrastructure code.</p>
+<span class="pill">Fixes & improvements · 144</span><span class="pill">Rescues & routes · 116</span><span class="pill">Dashboard UI & usability · 64</span><span class="pill">Donations & intake · 60</span><span class="pill">Data, reliability & cleanup · 46</span><span class="pill">International expansion · 17</span><span class="pill">Test automation · 11</span><span class="pill">Build system & infra · 9</span>
+</details></div></section>
+
+<section id="qa"><div class="wrap">
+<h2>Quality assurance: web, iOS &amp; Android</h2>
+<p class="sub">I test what I build, and I’ve worked on QA directly: automated browser tests, structured acceptance testing, and device-level checks on both phone platforms.</p>
+<div class="grid">
+<div class="card"><div class="n">Web</div><h4>Selenium test automation</h4><p>Worked in a Ruby/RSpec + Watir suite of 33 specs built on page objects, covering the web admin tool and the mobile app’s web build. Repaired 11 failing end-to-end specs, then the full-suite run, and changed the app so the suite could run reliably.</p></div>
+<div class="card"><div class="n">Web</div><h4>Acceptance &amp; regression testing</h4><p>Wrote test matrices into PRs (for example, address and phone validation across regions). Acceptance testing caught real defects, including a failure traced to a missing instance-variable reference.</p></div>
+<div class="card"><div class="n">iOS</div><h4>Device and OS-level checks</h4><p>Test plans for cold-start and background push-notification routing, recovery from lost network responses, and native sharing through Messages, Email and social apps.</p></div>
+<div class="card"><div class="n">Android</div><h4>Android-specific defects</h4><p>Fixed login fields hidden by the on-screen keyboard after a platform edge-to-edge change, leaking keyboard and status-bar listeners, map layout timing, and elements vanishing on short screens.</p></div>
+</div></div></section>
+
+<section id="path"><div class="wrap">
+<h2>My path into tech</h2>
+<p class="sub">I earned a Bachelor of Arts from Carlow University in 2016, then moved into software engineering through two Pittsburgh workforce programs built to open doors for people without a traditional computer-science route. The bootcamp gave me the foundations, and the apprenticeship placed me at 412 Food Rescue.</p>
+<div class="grid">
+<div class="card"><div class="n">Developer bootcamp · Pittsburgh, PA · Diploma, June 2022</div><h4>Academy Pittsburgh</h4>
+<p>A locally owned, diploma-based, 12-week developer bootcamp. Its curriculum runs from C# and Ruby fundamentals through testing (RSpec/TDD), SQL, Git and code review, MVC, Ruby on Rails and React, and finishes with a two-week capstone building a product for a real client in an agile workflow.</p>
+<p>Half of each class’s seats are reserved for people underrepresented in tech, and each session ends with a service project for a local nonprofit.</p>
+<p><a href="https://www.academypgh.com/" target="_blank" rel="noopener">academypgh.com ↗</a></p></div>
+<div class="card"><div class="n">Paid apprenticeship · Certified journeyperson, June 2023</div><h4>Apprenti PGH</h4>
+<p>Pittsburgh’s IT apprenticeship program, established by Fortyx80 and delivered in partnership with the Pittsburgh Technology Council. It pairs bootcamp-style training with paid on-the-job experience at an employer partner, so participants are “both earning and learning.”</p>
+<p>It is designed for people with an interest in tech, aptitude and grit rather than prior experience. <b>My apprenticeship placement was at 412 Food Rescue</b>, where I went on to work as a software engineer through 2026.</p>
+<p><a href="https://www.pghtech.org/ApprentiPGH_Apprenti-PGH" target="_blank" rel="noopener">Apprenti PGH ↗</a></p></div>
+</div><h3 style="margin:34px 0 14px">Credentials</h3>
+<div class="cols" style="grid-template-columns:1fr 1.3fr">
+<div class="card"><div class="n">Education · 2016</div><h4>Bachelor of Arts, Carlow University</h4><p>Graduated in 2016.</p>
+<div class="n" style="margin-top:16px">Diploma · June 2022</div><h4>Academy Pittsburgh: Web Developer Program</h4><p>Completed the 12-week Web Developer program and was awarded the school’s diploma. The original is available on request.</p>
+<div class="n" style="margin-top:16px">Certificate · June 30, 2023</div><h4>Certificate of Completion of Apprenticeship</h4><p>Issued through the Pennsylvania Apprenticeship and Training Council (Department of Labor &amp; Industry). I completed the Fortyx80 apprenticeship and was recognized as a <b>journeyperson Software Analyst</b>.</p></div>
+<figure class="photo" style="margin:0;max-width:none"><a href="assets/apprenticeship-certificate.jpg" target="_blank" rel="noopener"><img src="assets/apprenticeship-certificate.jpg" alt="Pennsylvania Apprenticeship and Training Council Certificate of Completion of Apprenticeship awarded to Jessica Parker, journeyperson Software Analyst, June 30, 2023" loading="lazy"></a><figcaption>Pennsylvania Certificate of Completion of Apprenticeship (click to enlarge)</figcaption></figure>
+</div>
+</div></section>
+
+<footer><div class="wrap"><p style="margin:0 0 10px"><a href="https://www.linkedin.com/in/jessica-r-parker" target="_blank" rel="noopener">LinkedIn: Jessica R. Parker ↗</a></p>Figures are aggregated from my own merged pull requests (2022–2026). This page contains no proprietary source code, customer data, internal identifiers or product screenshots; the illustrations are generic recreations with placeholder content. The embedded video is published by the organization on its public YouTube channel. Program names and logos are trademarks of their respective owners, shown only to identify programs I completed; their use does not imply endorsement.</div></footer>
+<script>
+// Click-to-play video cards. Hosted on the web: play inline. Opened as a local file: the link opens YouTube (embeds can't load from file://).
+(function(){if(!/^https?:$/.test(location.protocol))return;
+document.querySelectorAll('.facade[data-id]').forEach(function(v){v.addEventListener('click',function(e){e.preventDefault();
+var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0'+(v.dataset.start?'&start='+v.dataset.start:'');
+f.title=v.getAttribute('aria-label')||'Video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';
+var box=document.createElement('div');box.className='video';box.appendChild(f);v.replaceWith(box);});});})();
+</script></body></html>
